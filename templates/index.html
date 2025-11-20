@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dept.Store ERP</title>
+<style>
+body { font-family: Arial; background:#f1f1f1; margin:20px; }
+h2 { margin-top:0; }
+
+.input { padding:10px; width:100%; margin:6px 0; border-radius:6px; border:1px solid #ccc; }
+
+.btn {
+    background:#555;
+    color:#fff;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    width:100%;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.card {
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-radius:8px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+<body>
+
+<h2>Dept.Store – Διαχείριση Παραγγελιών</h2>
+
+<form method="get">
+    <input class="input" name="q" placeholder="Αναζήτηση περιγραφής" value="{{q}}">
+    <button class="btn">ΦΙΛΤΡΑΡΙΣΜΑ</button>
+</form>
+
+<h3>Νέα Καταχώρηση</h3>
+<form action="/new" method="post" class="card">
+
+    <input class="input" name="date" placeholder="Ημερομηνία">
+    <input class="input" name="description" placeholder="Περιγραφή">
+    <input class="input" name="wall" placeholder="Τοίχωμα">
+    <input class="input" name="capacity" placeholder="Χωρητικότητα">
+    <input class="input" name="qty" placeholder="Ποσότητα σε τεμ">
+    <input class="input" name="price" placeholder="Τιμή /1000 τεμ">
+    <input class="input" name="subtotal" placeholder="Μερικό σύνολο">
+    <input class="input" name="total" placeholder="Σύνολο">
+    <input class="input" name="boxes" placeholder="Κιβώτια (τεμ)">
+    <input class="input" name="pallets" placeholder="Παλέτες">
+    <input class="input" name="transport" placeholder="Μεταφορική">
+    <input class="input" name="notes" placeholder="Παρατηρήσεις">
+
+    <button class="btn">ΑΠΟΘΗΚΕΥΣΗ</button>
+</form>
+
+<h3>Καταχωρήσεις</h3>
+
+{% for d in data %}
+<div class="card">
+    <b>{{d.date}}</b> – {{d.description}}<br>
+    Τοίχωμα: {{d.wall}} | Χωρητ.: {{d.capacity}} | Ποσ.: {{d.qty}}<br>
+    Τιμή: {{d.price}} | Subtotal: {{d.subtotal}} | Total: {{d.total}}<br>
+    Κιβώτια: {{d.boxes}} | Παλέτες: {{d.pallets}}<br>
+    Μεταφορική: {{d.transport}}<br>
+    <i>{{d.notes}}</i>
+</div>
+{% endfor %}
+
+</body>
+</html>
